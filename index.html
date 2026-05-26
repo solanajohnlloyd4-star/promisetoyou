@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lihim Na Pangako</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        overflow-x: hidden;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #0d0204;
+    }
+
+    /* BACKGROUND WITH SMOOTH ZOOM */
+    .background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+        linear-gradient(rgba(15, 2, 5, 0.65), rgba(40, 5, 15, 0.75)),
+        url('picture.jpg');
+        background-size: cover;
+        background-position: center;
+        animation: zoom 20s infinite alternate ease-in-out;
+        z-index: -2;
+    }
+
+    @keyframes zoom {
+        from { transform: scale(1); }
+        to { transform: scale(1.08); }
+    }
+
+    /* FLOATING HEARTS EFFECT */
+    .hearts {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .hearts span {
+        position: absolute;
+        bottom: -50px;
+        color: rgba(255, 77, 109, 0.3);
+        font-size: 24px;
+        animation: rise 8s linear infinite;
+    }
+
+    @keyframes rise {
+        0% {
+            transform: translateY(0) scale(0.5) rotate(0deg);
+            opacity: 0;
+        }
+        20% { opacity: 0.8; }
+        80% { opacity: 0.8; }
+        100% {
+            transform: translateY(-110vh) scale(1.2) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* STRUCTURE / LAYOUT */
+    .container {
+        width: 100%;
+        max-width: 1200px;
+        padding: 40px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .header-zone {
+        margin-bottom: 40px;
+    }
+
+    .title {
+        font-family: 'Great Vibes', cursive;
+        font-size: 90px;
+        line-height: 1.1;
+        margin-bottom: 10px;
+        background: linear-gradient(45deg, #fff, #ffb3c1, #ff4d6d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.3));
+    }
+
+    .subtitle {
+        font-size: 18px;
+        font-weight: 300;
+        letter-spacing: 2px;
+        color: #ffccd5;
+        text-transform: uppercase;
+    }
+
+    /* MAIN CONTENT WRAPPER */
+    .main-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    /* IMAGE SLIDER */
+    .gallery {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .slider {
+        width: 280px;
+        height: 400px;
+        overflow: hidden;
+        border-radius: 24px;
+        position: relative;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 77, 109, 0.15);
+    }
+
+    .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        opacity: 0;
+        transform: scale(1.05);
+        transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+    }
+
+    .slide.active {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    /* INTERACTIVE OPTIONS CARDS GRID */
+    .options {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        max-width: 440px;
+    }
+
+    /* CARD DESIGN */
+    .card {
+        width: 200px;
+        height: 150px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .card.full-width {
+        grid-column: span 2;
+        width: 100%;
+        height: 110px;
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 77, 109, 0.15);
+        border-color: rgba(255, 179, 193, 0.4);
+        box-shadow: 0 15px 30px rgba(255, 77, 109, 0.25);
+    }
+
+    .card img {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 10px;
+        transition: transform 0.4s;
+        filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    }
+
+    .card.full-width img {
+        margin-bottom: 0;
+    }
+
+    .card:hover img {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .card h2 {
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        color: #fff;
+    }
+
+    /* GLASSMORPHISM POPUP WINDOWS */
+    .backdrop-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 2, 5, 0.6);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s;
+        z-index: 99;
+    }
+
+    .backdrop-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.85);
+        width: 90%;
+        max-width: 460px;
+        background: rgba(255, 255, 255, 0.95);
+        color: #2b2d42;
+        padding: 35px 30px;
+        border-radius: 28px;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+        z-index: 100;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Scroller settings for long texts */
+    .popup.scrollable-content {
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    .popup.large-popup {
+        max-width: 600px;
+    }
+
+    .popup.active {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .popup h1 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 26px;
+        color: #ff4d6d;
+        margin-bottom: 15px;
+    }
+
+    .popup p {
+        font-size: 15px;
+        line-height: 1.8;
+        color: #4a4e69;
+        margin-bottom: 25px;
+        text-align: justify;
+    }
+
+    /* HORIZONTAL ALL-IMAGES VIEW CONTAINER */
+    .all-images-container {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 10px 5px 20px 5px;
+        margin-bottom: 15px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+        scrollbar-color: #ff4d6d #fff0f3;
+    }
+
+    .all-images-container::-webkit-scrollbar {
+        height: 6px;
+    }
+    .all-images-container::-webkit-scrollbar-track {
+        background: #fff0f3;
+        border-radius: 10px;
+    }
+    .all-images-container::-webkit-scrollbar-thumb {
+        background: #ff4d6d;
+        border-radius: 10px;
+    }
+
+    .preview-thumb {
+        width: 130px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 16px;
+        flex-shrink: 0;
+        scroll-snap-align: start;
+        border: 2px solid #ffccd5;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+    .preview-thumb:hover {
+        transform: scale(1.03);
+        border-color: #ff4d6d;
+    }
+
+    /* AUDIO INTERFACE */
+    .audio-container {
+        background: #fff0f3;
+        padding: 15px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        border: 1px dashed #ffb3c1;
+    }
+
+    .audio-container audio {
+        width: 100%;
+        outline: none;
+    }
+
+    .closeBtn {
+        padding: 12px 40px;
+        border: none;
+        border-radius: 50px;
+        background: linear-gradient(135deg, #ff4d6d, #ff758f);
+        color: white;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+        transition: all 0.3s;
+    }
+
+    .closeBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 77, 109, 0.6);
+        background: linear-gradient(135deg, #ff1f4b, #ff4d6d);
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+        body {
+            overflow-y: auto;
+        }
+
+        .container {
+            padding: 30px 15px;
+        }
+
+        .title {
+            font-size: 65px;
+        }
+
+        .main-content {
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .slider {
+            width: 260px;
+            height: 360px;
+        }
+
+        .options {
+            gap: 15px;
+            max-width: 100%;
+        }
+
+        .card {
+            width: 150px;
+            height: 130px;
+        }
+
+        .card.full-width {
+            height: 90px;
+        }
+
+        .card img {
+            width: 45px;
+            height: 45px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="backdrop-overlay" id="blurOverlay"></div>
+
+<div class="hearts">
+    <span style="left: 10%; animation-delay: 0s; animation-duration: 7s;">❤</span>
+    <span style="left: 25%; animation-delay: 2s; animation-duration: 9s;">❤</span>
+    <span style="left: 40%; animation-delay: 4s; animation-duration: 8s;">❤</span>
+    <span style="left: 55%; animation-delay: 1s; animation-duration: 6s;">❤</span>
+    <span style="left: 70%; animation-delay: 5s; animation-duration: 10s;">❤</span>
+    <span style="left: 85%; animation-delay: 3s; animation-duration: 7s;">❤</span>
+    <span style="left: 95%; animation-delay: 6s; animation-duration: 9s;">❤</span>
+</div>
+
+<div class="container">
+    <div class="header-zone">
+        <h1 class="title">Lihim Na Pangako</h1>
+        <p class="subtitle">Forever starts with you </p>
+    </div>
+
+    <div class="main-content">
+        <div class="gallery">
+            <div class="slider">
+                <img src="image1.jpg" class="slide active" alt="Memory 1">
+                <img src="image2.jpg" class="slide" alt="Memory 2">
+                <img src="image3.jpg" class="slide" alt="Memory 3">
+                <img src="image4.jpg" class="slide" alt="Memory 4">
+                <img src="image5.jpg" class="slide" alt="Memory 5">
+                <img src="image6.jpg" class="slide" alt="Memory 6">
+                <img src="image7.jpg" class="slide" alt="Memory 7">
+            </div>
+        </div>
+
+        <div class="options">
+            <div class="card" onclick="openPopup('music1')">
+                <img src="https://cdn-icons-png.flaticon.com/512/3659/3659899.png" alt="Music icon">
+                <h2>Music 1</h2>
+            </div>
+
+            <div class="card" onclick="openPopup('music2')">
+                <img src="https://cdn-icons-png.flaticon.com/512/2995/2995101.png" alt="Music icon">
+                <h2>Music 2</h2>
+            </div>
+
+            <div class="card" onclick="openPopup('music3')">
+                <img src="https://cdn-icons-png.flaticon.com/512/727/727245.png" alt="Music icon">
+                <h2>Music 3</h2>
+            </div>
+
+            <div class="card" onclick="openPopup('messagePopup')">
+                <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Message icon">
+                <h2>Message</h2>
+            </div>
+
+            <div class="card full-width" onclick="openPopup('allImagesPopup')">
+                <img src="https://cdn-icons-png.flaticon.com/512/3342/3342137.png" alt="Gallery icon">
+                <h2>Our Memories</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="popup" id="music1">
+    <h1>Music 1 </h1>
+    <p>This song reminds me of you every single time it plays </p>
+    <div class="audio-container">
+        <audio id="audio-music1" controls>
+            <source src="music1.mp3" type="audio/mp3">
+        </audio>
+    </div>
+    <button class="closeBtn" onclick="closePopup('music1')">Close</button>
+</div>
+
+<div class="popup" id="music2">
+    <h1>Music 2 </h1>
+    <p>Every single line of this lyric feels like our exact story </p>
+    <div class="audio-container">
+        <audio id="audio-music2" controls>
+            <source src="music2.mp3" type="audio/mp3">
+        </audio>
+    </div>
+    <button class="closeBtn" onclick="closePopup('music2')">Close</button>
+</div>
+
+<div class="popup" id="music3">
+    <h1>Music 3 </h1>
+    <p>A beautiful dynamic track chosen strictly for your ears </p>
+    <div class="audio-container">
+        <audio id="audio-music3" controls>
+            <source src="music3.mp3" type="audio/mp3">
+        </audio>
+    </div>
+    <button class="closeBtn" onclick="closePopup('music3')">Close</button>
+</div>
+
+
+<div class="popup scrollable-content" id="messagePopup">
+    <h1>Message For You </h1>
+    <p>
+        Ang pagkatao mo, ang mabasa at kabisaduhin ang mga kwentong itinatago mo sa libro nang maingat at walang pagsisisi—sigurado ako na palagi kong nanaisin na maging bahagi ng buhay mo dahil hindi lahat ng tao ay mabibigyan ng pahintulot na gawin ito.
+        <br><br>
+        At tuwing naiisip kita, mas lalo pa kitang naiisip lalo na pag hindi ako masaya at kapag wala akong masumbungan ng aking mga problema. Doon ko mas gustong marinig 'yung boses at pagpapayo mo kesa sa kahit anong kanta na maririnig ng tainga ko. Mas the best pa rin talaga marinig 'yung boses at pagpapayo mo.
+        <br><br>
+        Kaya lagi kong tinatanong sa aking sarili: may hangganan ba ito? Ang aking pangungulila sa'yo kahit lagi naman tayong magkasama, o sa bawat araw ng ginagawa nating alaala na lamang ba kita makakasama?
+        <br><br>
+        Dahil pag kasama kita, ayoko nang umuwi. Sayo ko kasi nakikita 'yung pinakamagandang bersyon ng buhay ko sa tabi mo. Kung pwede lang sana, ayoko nang umuwi pag magkasama tayo dahil para sa akin, 'yun 'yung pinakamasarap at pinakamasayang parte ng buhay ko.
+        <br><br>
+        Salamat, palagi lang akong nandito. Lagi akong handang sumuporta sa'yo kahit anong mangyari, kung kailan, at kung anong panahon. Nandito lang ako palagi na kakampi mo. Thank you muli...
+        <br><br>
+        <span style="display:block; text-align:right; font-weight:600; color:#ff4d6d;">— Miss Ely Francisco</span>
+    </p>
+    <button class="closeBtn" onclick="closePopup('messagePopup')">Close</button>
+</div>
+
+<div class="popup large-popup" id="allImagesPopup">
+    <h1>Our Memories </h1>
+    
+    <div class="all-images-container">
+        <img src="image1.jpg" class="preview-thumb" alt="Memory 1">
+        <img src="image2.jpg" class="preview-thumb" alt="Memory 2">
+        <img src="image3.jpg" class="preview-thumb" alt="Memory 3">
+        <img src="image4.jpg" class="preview-thumb" alt="Memory 4">
+        <img src="image5.jpg" class="preview-thumb" alt="Memory 5">
+        <img src="image6.jpg" class="preview-thumb" alt="Memory 6">
+        <img src="image7.jpg" class="preview-thumb" alt="Memory 7">
+    </div>
+
+    <p style="text-align: center;">
+        Bawat larawan natin ay may kwento ng saya, tawanan, at pagmamahal. Salamat sa lahat ng magagandang alaala na magkasama nating binuo at bubuuin pa. ✨❤️
+    </p>
+    <button class="closeBtn" onclick="closePopup('allImagesPopup')">Close</button>
+</div>
+
+<script>
+    const overlay = document.getElementById('blurOverlay');
+    let activePopupId = null;
+
+    // OPEN POPUP DIALOGUE
+    function openPopup(id) {
+        stopAllMusic();
+
+        activePopupId = id;
+        overlay.classList.add("active");
+        document.getElementById(id).classList.add("active");
+
+        const targetingAudio = document.querySelector(`#audio-${id}`);
+        if(targetingAudio) {
+            targetingAudio.currentTime = 0; 
+            targetingAudio.play().catch(error => console.log("Playback saved: " + error));
+        }
+    }
+
+    // CLOSE POPUP DIALOGUE 
+    function closePopup(id) {
+        overlay.classList.remove("active");
+        document.getElementById(id).classList.remove("active");
+        
+        const targetingAudio = document.querySelector(`#audio-${id}`);
+        if(targetingAudio) {
+            targetingAudio.pause();
+        }
+        activePopupId = null;
+    }
+
+    // HELPER: STOP GLOBAL AUDIO INSTANCES
+    function stopAllMusic() {
+        const audios = document.querySelectorAll('audio');
+        audios.forEach(track => {
+            track.pause();
+        });
+    }
+
+    // OVERLAY INTERACTION HIDE EVENT
+    overlay.addEventListener('click', () => {
+        if(activePopupId) {
+            closePopup(activePopupId);
+        }
+    });
+
+    /* IMAGE SLIDER CONFIGURATION */
+    const slides = document.querySelectorAll(".slide");
+    let currentSlide = 0;
+
+    setInterval(() => {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add("active");
+    }, 4000);
+</script>
+
+</body>
+</html>
